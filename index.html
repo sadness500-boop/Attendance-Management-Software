@@ -6158,14 +6158,12 @@ ${hide ? hide + '{display:none!important}' : ''}
     bar.classList.toggle('dk', darkBg(bar));
     bar.innerHTML =
       `<button type="button" class="sb-c man" data-a="manual" title="사용자 매뉴얼 — 보기 · Word · PPT 내려받기">${I('book')}<span class="sb-t">사용자 매뉴얼</span></button>` +
-      (p ? (S.me && S.me.filled ? `<button type="button" class="sb-c me1" data-a="me" title="내 정보 등록 · 고치기 — 사진 · 소속 · 직책 · 전화 · 이메일 (모든 프로그램 · 만드는 자료에 같이 들어감)">${I('me')}<span class="sb-t">내 정보 등록</span></button>`
-        : `<button type="button" class="sb-c me0" data-a="me" title="내 정보 등록 — 사진 · 소속 · 직책 · 전화 · 이메일 (모든 프로그램 · 만드는 자료에 같이 들어감)">${I('me')}<span class="sb-t">내 정보 등록</span><span class="dot"></span></button>`) : '') +
-      (has(CFG.qr) ? `<button type="button" class="sb-c ic" data-a="qr" title="다운로드 QR — 사이트 주소 · 북마크">${I('qr')}</button>` : '') +
+            (has(CFG.qr) ? `<button type="button" class="sb-c ic" data-a="qr" title="다운로드 QR — 사이트 주소 · 북마크">${I('qr')}</button>` : '') +
       (has(CFG.share) ? `<button type="button" class="sb-c ic" data-a="share" title="친구추천 — 주소 · QR 보내기">${I('share')}</button>` : '') +
       `<span class="sb-g" title="프로그램 화면 크기"><button type="button" data-a="z-" title="화면 줄이기">${I('minus', 16)}</button><button type="button" class="zv" data-a="z0" title="100%로">${Math.round(zGet() * 100)}%</button><button type="button" data-a="z+" title="화면 키우기">${I('plus', 16)}</button></span>` +
       (thBtn('light') ? `<span class="sb-g" title="화면 밝기"><button type="button" data-a="th" data-t="light" class="${th === 'light' ? 'on' : ''}" title="주간">${I('sun', 17)}</button><button type="button" data-a="th" data-t="dark" class="${th === 'dark' ? 'on' : ''}" title="야간">${I('moon', 16)}</button><button type="button" data-a="th" data-t="system" class="${th === 'system' ? 'on' : ''}" title="시스템">${I('sys', 17)}</button></span>` : '') +
       (k ? `<button type="button" class="sb-c con${k === 'mgr' ? ' mg' : ''}" data-a="console" title="${E(CON_LABEL[k])}">${I(k === 'mgr' ? 'org' : 'shield')}<span class="sb-t">${E(CON_LABEL[k])}</span>${pend ? `<span class="nb">${pend > 99 ? '99+' : pend}</span>` : ''}</button>` : '') +
-      `<button type="button" class="sb-c acc" data-a="${p ? 'card' : 'acct'}" title="${p ? '내 정보 보기 — 사진 · 소속 · 직책 · 전화 · 이메일 / 계정 · 로그아웃' : '로그인'}">${p && S.me && S.me.photo ? `<img class="av" src="${E(S.me.photo)}" alt="">` : I('acct')}<span class="sb-t">${E(p ? (p.name || p.email || '내 계정') : '로그인')}${p && S.me && S.me.title ? `<small>${E(S.me.title)}</small>` : ''}</span></button>`;
+      `<button type="button" class="sb-c acc" data-a="${p ? 'card' : 'acct'}" title="${p ? '내 정보 — 사진 · 소속 · 직책 · 전화 · 이메일 보기 · 「내 정보 수정」으로 등록 / 계정 · 로그아웃' : '로그인'}">${p && S.me && S.me.photo ? `<img class="av" src="${E(S.me.photo)}" alt="">` : I('acct')}<span class="sb-t">${E(p ? (p.name || p.email || '내 계정') : '로그인')}${p && S.me && S.me.title ? `<small>${E(S.me.title)}</small>` : ''}</span>${p && S.me && !S.me.filled ? '<span class="dot" title="내 정보를 아직 등록하지 않았습니다 — 눌러서 「내 정보 수정」"></span>' : ''}</button>`;
   }
   function clickSel(s) { const el = $(s); if (el) { el.click(); return true; } return false; }
   function onClick(e) {
