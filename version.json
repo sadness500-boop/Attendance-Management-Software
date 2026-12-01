@@ -1,7 +1,7 @@
 {
-  "version": "2.26.2",
-  "date": "2026-11-25",
-  "note": "첫 인원·근태 생성 때 들어온 2026년 10월 근태 엑셀 메모(예: 10/27 년차)를 요약 줄·엑셀 모든 시트에서 삭제 (그 뒤 직접 고친 메모는 유지)",
-  "html": "releases/Attendance_Management_Software_v2.26.2.html",
-  "apk": "releases/Attendance_Management_Software_v2.26.2.apk"
+  "version": "2.26.3",
+  "date": "2026-12-01",
+  "note": "통합 조직 엑셀의 「사업장현황」 시트를 새 목록(한국제지 미화·보안 분리, 한중NCS 3공장 추가 · 39곳)으로 교체, 사업장 시트 번호도 새 목록에 맞춤(한국제지 33 · 한국제지 보안 34 · 한중NCS 37 · 한중NCS 3공장 38 · 한텍 39)",
+  "html": "releases/Attendance_Management_Software_v2.26.3.html",
+  "apk": "releases/Attendance_Management_Software_v2.26.3.apk"
 }
