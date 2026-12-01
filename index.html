@@ -3572,7 +3572,7 @@ function openRef(){
 
 /* 근태 담당 */
 function readPhoto(file, cb){ const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); const z=128; c.width=c.height=z; const g=c.getContext('2d'); const mm=Math.min(img.width,img.height); g.drawImage(img,(img.width-mm)/2,(img.height-mm)/2,mm,mm,0,0,z,z); cb(c.toDataURL('image/jpeg',.85)); }; img.onerror=()=>toast('사진을 읽을 수 없습니다. JPG나 PNG를 선택하세요'); img.src=rd.result; }; rd.readAsDataURL(file); }
-function mgrFormHtml(){ const m=S.manager||{name:'',title:'',org:APP.org,phone:'',photo:''};
+function mgrFormHtml(){ const m=S.manager||(window.STEC_MEFILL||(x=>x))({name:'',title:'',org:APP.org,phone:'',photo:''});
   return `<div class="avatar-edit"><div class="av" id="mgAv">${m.photo?`<img src="${m.photo}" alt="">`:esc((m.name||'담')[0])}</div>
     <div><label class="btn sm" for="mgFile">사진 선택</label><input type="file" id="mgFile" accept="image/*" hidden> <button class="btn sm" id="mgNoPh" type="button">사진 빼기</button></div></div>
     <div class="grid2"><div class="field"><label for="mgName">성명 (필수)</label><input id="mgName" value="${esc(m.name)}" autocomplete="name"></div>
@@ -3581,7 +3581,7 @@ function mgrFormHtml(){ const m=S.manager||{name:'',title:'',org:APP.org,phone:'
     <div class="field"><label for="mgOrg">소속</label><input id="mgOrg" value="${esc(m.org)}"></div></div>
     <div class="field"><label for="mgPhone">연락처</label><input id="mgPhone" value="${esc(m.phone)}" inputmode="tel"></div>
     <div class="err" id="mgErr"></div>`; }
-function bindMgrForm(root, done){ let photo=(S.manager&&S.manager.photo)||'';
+function bindMgrForm(root, done){ let photo=S.manager?(S.manager.photo||''):((window.STEC_ME&&STEC_ME.photo)||'');
   root.querySelector('#mgFile').onchange=ev=>{ const f=ev.target.files[0]; if(f) readPhoto(f, d=>{ photo=d; root.querySelector('#mgAv').innerHTML=`<img src="${d}" alt="">`; }); };
   root.querySelector('#mgNoPh').onclick=()=>{ photo=''; root.querySelector('#mgAv').textContent=(root.querySelector('#mgName').value||'담')[0]; };
   return ()=>{ const name=root.querySelector('#mgName').value.trim(); if(!name){ root.querySelector('#mgErr').textContent='근태 담당 성명을 입력해야 프로그램이 시작됩니다.'; root.querySelector('#mgName').focus(); return false; }
@@ -5819,7 +5819,7 @@ if('serviceWorker' in navigator && location.protocol==='https:' && !window.Capac
     { name: '오늘의 뽑기판', sub: '모임용 뽑기·사다리·미니게임', url: 'https://sadness500-boop.github.io/ppopgi/', c: '#e0452b', ch: '오' },
     { name: '팔도 제철맛길', sub: '달마다 제철 음식과 지역 맛집 지도', url: 'https://sadness500-boop.github.io/jecheolmatgil/', c: '#17552f', ch: '팔' },
     { name: '팔도 축제길', sub: '전국 지역·계절·월별 축제 지도', url: 'https://sadness500-boop.github.io/Festival/', c: '#1f4e79', ch: '팔' }];
-  const APP_NAMES = { stim: '통합관리 시스템(메인)', stso: '사업장 현황 지도', ams: '근태관리', stcr: '고객 불만처리', stlr: '법률 대응 시스템', stqs: '용역인력 견적', wbe: '업무량 기반 산정', stse: '단기인력 견적', stpp: '제안서 제작시스템', stos: '업무표준화 · 매뉴얼', stpm: '성과 관리 시스템', stac: '통합 출입관리 시스템' };
+  const APP_NAMES = { stim: '통합관리 시스템(메인)', stso: '사업장 현황 지도', ams: '근태관리', stcr: '고객 불만처리', stlr: '법률 대응 시스템', stqs: '용역인력 견적', wbe: '업무량 기반 산정', stse: '단기인력 견적', stpp: '제안서 제작시스템', stos: '업무표준화 · 매뉴얼', stpm: '성과 관리 시스템', stac: '통합 출입관리 시스템', stsh: '안전보건 관리 시스템' };
   const H = CFG.hooks || {};
   const $ = s => { try { return s ? document.querySelector(s) : null; } catch (e) { return null; } };
   const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -5862,6 +5862,17 @@ ${hide ? hide + '{display:none!important}' : ''}
 .sb-c.con{background:#eef2ff;color:#1530a0;border-color:rgba(21,48,160,.25)}
 .sb-c.con.mg{background:#eaf7ef;color:#17552f;border-color:rgba(23,85,47,.3)}
 .sb-c.acc{background:#0f1a4d;color:#fff;border-color:#0f1a4d}
+.sb-c.me0{background:#fff4e5;color:#9a4b00;border-color:#f3b45a}.sb-c.me1{background:#eaf6ee;color:#1b6b34;border-color:#9fd3ae}.sb-bar.dk .sb-c.me1{background:rgba(60,190,110,.2);border-color:rgba(130,220,160,.55);color:#fff}
+.sb-bar.dk .sb-c.me0{background:rgba(255,170,60,.22);border-color:rgba(255,190,110,.6);color:#fff}
+.sb-c .dot{width:8px;height:8px;border-radius:50%;background:#e34234;box-shadow:0 0 0 2px #fff}
+.sb-c.acc .av{width:28px;height:28px;border-radius:50%;object-fit:cover;margin-left:-7px;border:2px solid rgba(255,255,255,.85);background:#dfe5f7}
+.sb-c.acc .sb-t small{font-weight:600;opacity:.75;margin-left:4px;font-size:11.5px}
+.sb-card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:6px 0 10px}
+.sb-card .ph{width:96px;height:96px;border-radius:18px;object-fit:cover;background:#eef1f8;display:grid;place-items:center;font-size:36px;font-weight:800;color:#1530a0;border:1px solid #dde2f1}
+.sb-card b{font-size:19px}.sb-card small{color:#59617f;font-size:13px;display:block;margin-top:3px}
+.sb-ph{display:flex;gap:12px;align-items:center;margin:6px 0 4px}.sb-ph .ph{width:72px;height:72px;border-radius:14px;object-fit:cover;background:#eef1f8;display:grid;place-items:center;font-size:26px;font-weight:800;color:#1530a0;border:1px solid #dde2f1}
+.sb-ph label,.sb-ph button{font-size:12.5px;padding:7px 11px;border-radius:9px;border:1px solid #d3d9ea;background:#f5f7fd;color:#1530a0;font-weight:700;cursor:pointer}
+.sb-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}@media (max-width:480px){.sb-g2{grid-template-columns:1fr}}
 .sb-c .nb{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e34234;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
 .sb-g{display:inline-flex;align-items:center;height:38px;padding:3px;border-radius:999px;border:1px solid rgba(15,23,60,.14);background:rgba(255,255,255,.92)}
 .sb-g button{height:30px;min-width:30px;padding:0 8px;border:0;border-radius:999px;background:none;color:#16204a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:12.5px;font-weight:800;opacity:.6}
@@ -5972,6 +5983,60 @@ ${hide ? hide + '{display:none!important}' : ''}
     S.orgUser = p.id; S.orgAt = Date.now();
     try { const { data, error } = await c.rpc('my_org_info'); S.org = !error && data && data.ok ? data : null; } catch (e) { S.org = null; }
     render();
+  }
+  /* ---------- 내 정보 (사진 · 소속 · 직책 · 전화 · 이메일) — 서버 profiles.me, 14개 프로그램 공통 ---------- */
+  const ME_LS = 'stec_me_v1', ME_PEND = 'stec_me_pending', ME_ASK = 'stec_me_asked_';
+  const lsJ = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const lsS = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  function meObj(d) {   // 서버 응답 → 프로그램에서 쓰기 좋은 모양
+    const m = (d && d.me) || {};
+    return { name: d.name || '', title: m.title || '', org: m.org || d.org_path || '', orgPath: d.org_path || '', mobile: d.phone || '', phone: d.phone || '',
+      tel: m.tel || '', fax: m.fax || '', email: m.email || d.email || '', loginEmail: d.email || '', photo: m.photo || '', note: m.note || '', filled: !!(m.title || m.photo || m.org || m.tel) };
+  }
+  function meSet(d, uid) {
+    const me = meObj(d); me.uid = uid; S.me = me; window.STEC_ME = me; lsS(ME_LS, me);
+    try { window.dispatchEvent(new CustomEvent('stec-me', { detail: me })); } catch (e) { }
+    if (H.me) try { H.me(me); } catch (e) { }
+    render();
+  }
+  async function loadMe(force) {
+    const p = prof(), c = cli();
+    if (!p || !c) { S.me = null; return; }
+    if (!S.me) { const l = lsJ(ME_LS); if (l && l.uid === p.id) { S.me = l; window.STEC_ME = l; } }
+    if (!force && S.meUser === p.id && Date.now() - (S.meAt || 0) < 120000) return;
+    S.meUser = p.id; S.meAt = Date.now();
+    try {
+      let { data, error } = await c.rpc('my_info'); if (error || !data || !data.ok) return;
+      const pend = lsJ(ME_PEND);   // 가입할 때 적은 직책 · 사진 — 처음 로그인하면 서버에 올림
+      if (pend && pend.email && pend.email === (data.email || '').toLowerCase() && !(data.me && (data.me.title || data.me.photo))) {
+        const r = await c.rpc('my_info_save', { p_name: null, p_phone: null, p_me: Object.assign({}, data.me || {}, { title: pend.title || '', photo: pend.photo || '', tel: pend.tel || '' }) });
+        if (!r.error && r.data) data = r.data; lsS(ME_PEND, null);
+      }
+      meSet(data, p.id);
+      if (!S.me.filled && !lsJ(ME_ASK + p.id) && !((d => d && d.className !== 'hidden')(document.getElementById('sbPop')))) {   // 처음 한 번: 내 정보 등록 안내
+        lsS(ME_ASK + p.id, 1); setTimeout(() => openMe(true), 1200);
+      }
+    } catch (e) { }
+  }
+  /* 프로그램의 담당자 칸(견적 담당 · Complaint 담당 등)을 처음 채울 때 내 정보로 미리 채움 */
+  window.STEC_MEFILL = function (d) {
+    const me = window.STEC_ME || lsJ(ME_LS); d = Object.assign({}, d || {}); if (!me) return d;
+    const put = (k, v) => { if (v && !d[k]) d[k] = v; };
+    put('name', me.name); put('title', me.title); put('org', me.org); put('phone', me.mobile || me.tel); put('tel', me.tel || me.mobile);
+    put('mobile', me.mobile); put('email', me.email); put('photo', me.photo); put('fax', me.fax);
+    return d;
+  };
+  function shrinkPhoto(file) {
+    return new Promise((ok, no) => {
+      if (!file || !/^image\//.test(file.type)) return no(new Error('그림 파일을 고르세요'));
+      const fr = new FileReader(); fr.onerror = () => no(new Error('사진을 읽지 못했습니다'));
+      fr.onload = () => { const im = new Image(); im.onerror = () => no(new Error('사진을 열지 못했습니다'));
+        im.onload = () => { const M = 360, r = Math.min(1, M / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+          cv.width = Math.round(im.width * r); cv.height = Math.round(im.height * r); const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+          let q = .85, u = cv.toDataURL('image/jpeg', q); while (u.length > 380000 && q > .4) { q -= .1; u = cv.toDataURL('image/jpeg', q); } ok(u); };
+        im.src = fr.result; };
+      fr.readAsDataURL(file);
+    });
   }
   const isOwner = () => { const p = prof(); return !!(p && p.role === 'owner'); };
   const isMgr = () => !!(S.org && S.org.manager);
@@ -6093,13 +6158,14 @@ ${hide ? hide + '{display:none!important}' : ''}
     bar.classList.toggle('dk', darkBg(bar));
     bar.innerHTML =
       `<button type="button" class="sb-c man" data-a="manual" title="사용자 매뉴얼 — 보기 · Word · PPT 내려받기">${I('book')}<span class="sb-t">사용자 매뉴얼</span></button>` +
-      `<button type="button" class="sb-c ic" data-a="me" title="내 정보 — 이름 · 연락처 · 소속 조직 · 관리범위">${I('me')}</button>` +
+      (p ? (S.me && S.me.filled ? `<button type="button" class="sb-c me1" data-a="me" title="내 정보 등록 · 고치기 — 사진 · 소속 · 직책 · 전화 · 이메일 (모든 프로그램 · 만드는 자료에 같이 들어감)">${I('me')}<span class="sb-t">내 정보 등록</span></button>`
+        : `<button type="button" class="sb-c me0" data-a="me" title="내 정보 등록 — 사진 · 소속 · 직책 · 전화 · 이메일 (모든 프로그램 · 만드는 자료에 같이 들어감)">${I('me')}<span class="sb-t">내 정보 등록</span><span class="dot"></span></button>`) : '') +
       (has(CFG.qr) ? `<button type="button" class="sb-c ic" data-a="qr" title="다운로드 QR — 사이트 주소 · 북마크">${I('qr')}</button>` : '') +
       (has(CFG.share) ? `<button type="button" class="sb-c ic" data-a="share" title="친구추천 — 주소 · QR 보내기">${I('share')}</button>` : '') +
       `<span class="sb-g" title="프로그램 화면 크기"><button type="button" data-a="z-" title="화면 줄이기">${I('minus', 16)}</button><button type="button" class="zv" data-a="z0" title="100%로">${Math.round(zGet() * 100)}%</button><button type="button" data-a="z+" title="화면 키우기">${I('plus', 16)}</button></span>` +
       (thBtn('light') ? `<span class="sb-g" title="화면 밝기"><button type="button" data-a="th" data-t="light" class="${th === 'light' ? 'on' : ''}" title="주간">${I('sun', 17)}</button><button type="button" data-a="th" data-t="dark" class="${th === 'dark' ? 'on' : ''}" title="야간">${I('moon', 16)}</button><button type="button" data-a="th" data-t="system" class="${th === 'system' ? 'on' : ''}" title="시스템">${I('sys', 17)}</button></span>` : '') +
       (k ? `<button type="button" class="sb-c con${k === 'mgr' ? ' mg' : ''}" data-a="console" title="${E(CON_LABEL[k])}">${I(k === 'mgr' ? 'org' : 'shield')}<span class="sb-t">${E(CON_LABEL[k])}</span>${pend ? `<span class="nb">${pend > 99 ? '99+' : pend}</span>` : ''}</button>` : '') +
-      `<button type="button" class="sb-c acc" data-a="acct" title="내 계정 — 로그인 · 비밀번호 · 로그아웃">${I('acct')}<span class="sb-t">${E(p ? (p.name || p.email || '내 계정') : '로그인')}</span></button>`;
+      `<button type="button" class="sb-c acc" data-a="${p ? 'card' : 'acct'}" title="${p ? '내 정보 보기 — 사진 · 소속 · 직책 · 전화 · 이메일 / 계정 · 로그아웃' : '로그인'}">${p && S.me && S.me.photo ? `<img class="av" src="${E(S.me.photo)}" alt="">` : I('acct')}<span class="sb-t">${E(p ? (p.name || p.email || '내 계정') : '로그인')}${p && S.me && S.me.title ? `<small>${E(S.me.title)}</small>` : ''}</span></button>`;
   }
   function clickSel(s) { const el = $(s); if (el) { el.click(); return true; } return false; }
   function onClick(e) {
@@ -6107,6 +6173,7 @@ ${hide ? hide + '{display:none!important}' : ''}
     const a = b.dataset.a;
     if (a === 'manual') return openManual();
     if (a === 'me') return openMe();
+    if (a === 'card') return openCard();
     if (a === 'qr') return H.qr ? H.qr() : clickSel(CFG.qr);
     if (a === 'share') return H.share ? H.share() : clickSel(CFG.share);
     if (a === 'z-' || a === 'z+') return zSet(zGet() + (a === 'z+' ? 0.1 : -0.1));
@@ -6171,7 +6238,7 @@ ${hide ? hide + '{display:none!important}' : ''}
   }
   /* 파일 이름으로 프로그램 알아내기 (영문 이름 · 한글 이름) */
   const APP_EN = { stim: 'S-Tec-Operations-and-Sales', stso: 'Business-Site-Overview', ams: 'Attendance-Management', stcr: 'Complaint-Response', stlr: 'Legal-Response', stqs: 'Quotation-System',
-    wbe: 'Workload-Based', stse: 'short-estimate', stpp: 'Proposal-Production', stos: 'Process-Standardization', stpm: 'Performance-Management', stac: 'Access-Control' };
+    wbe: 'Workload-Based', stse: 'short-estimate', stpp: 'Proposal-Production', stos: 'Process-Standardization', stpm: 'Performance-Management', stac: 'Access-Control', stsh: 'Safety-and-Health' };
   const guessApp = n => { const x = String(n).replace(/[\s_]+/g, '-').toLowerCase(); for (const [a, k] of Object.entries(APP_EN)) if (x.includes(k.toLowerCase())) return a; return ''; };
   async function ownerPut(app, file) {
     const c = cli(); if (!c || !c.storage) throw new Error('로그인이 필요합니다');
@@ -6229,39 +6296,73 @@ ${hide ? hide + '{display:none!important}' : ''}
 
 
   /* ---------- 내 정보 ---------- */
-  async function openMe() {
+  async function openCard() {
+    const p = prof(); if (!p) return H.acct ? H.acct() : clickSel(CFG.acct);
+    await loadOrg(false); await loadMe(false);
+    const me = S.me || {}, o = S.org || {};
+    const row = (k, v) => v ? `<dt>${k}</dt><dd>${E(v)}</dd>` : '';
+    pop(`<h3>${I('me', 22)} 내 정보</h3>
+      <div class="sb-card">${me.photo ? `<img class="ph" src="${E(me.photo)}" alt="내 사진">` : `<div class="ph">${E((p.name || '나')[0])}</div>`}
+        <div><b>${E(p.name || '-')}</b>${me.title ? ` <span style="font-weight:700;color:#1530a0">${E(me.title)}</span>` : ''}<small>${E(me.org || o.org_path || '')}</small></div></div>
+      <dl class="sb-kv">${row('휴대폰', me.mobile || p.phone)}${row('사무실', me.tel)}${row('팩스', me.fax)}${row('이메일', me.email || p.email)}${row('로그인 아이디', p.email)}${row('메모', me.note)}</dl>
+      ${me.filled ? '' : '<div class="sb-note">사진 · 직책 · 전화를 등록하면 견적서 · 보고서 · 제안서 등 만드는 자료의 담당자 칸에 그대로 들어갑니다.</div>'}
+      <div class="sb-row"><button type="button" class="sb-btn" id="sbCdE">✏️ 내 정보 ${me.filled ? '수정' : '등록'}</button><button type="button" class="sb-btn sec" id="sbCdA">${I('acct', 16)} 계정 · 로그아웃</button></div>
+      <div class="sb-row" style="margin-top:6px"><button type="button" class="sb-btn sec" id="sbCdX">닫기</button></div>`);
+    document.getElementById('sbCdX').onclick = closePop;
+    document.getElementById('sbCdE').onclick = () => openMe();
+    document.getElementById('sbCdA').onclick = () => { closePop(); H.acct ? H.acct() : clickSel(CFG.acct); };
+  }
+  async function openMe(first) {
     const p = prof();
     if (!p) { tip('로그인한 뒤에 볼 수 있습니다'); return H.acct ? H.acct() : clickSel(CFG.acct); }
-    await loadOrg(true);
-    const o = S.org || {}, sc = p.scope || {};
+    await loadOrg(true); await loadMe(true);
+    const o = S.org || {}, sc = p.scope || {}, me = S.me || {};
     const scope = p.role === 'owner' ? '에스텍 그룹 전체 (제작자)' : !sc.level ? '정하지 않음' : sc.level === 'all' ? '전체' + (sc.perm === 'view' ? ' · 보기만' : '') : (sc.label || sc.org || '지정됨') + (sc.perm === 'view' ? ' · 보기만' : '');
     const ROLE = { owner: '제작자', admin: '관리자', user: '사용자' };
     const mine = CFG.mine && $(CFG.mine);
-    pop(`<h3>${I('me', 22)} 내 정보</h3>
-      <dl class="sb-kv"><dt>아이디</dt><dd>${E(p.email || '-')}</dd><dt>역할</dt><dd>${E(ROLE[p.role] || p.role || '-')}</dd>
-        <dt>소속 조직</dt><dd>${E(o.org_path || (p.role === 'owner' ? '에스텍 그룹' : '정하지 않음'))}</dd>
-        <dt>관리범위</dt><dd>${E(scope)}</dd>
-        ${o.manager ? `<dt>조직 관리자</dt><dd>${E((o.manager.labels || []).join(', ') || '-')}</dd>` : ''}
-        <dt>사용기한</dt><dd>${E(p.expires_at || '무기한')}</dd></dl>
-      <label class="sb-f"><span>이름</span><input id="sbMeN" value="${E(p.name || '')}" maxlength="40"></label>
-      <label class="sb-f"><span>연락처</span><input id="sbMeP" value="${E(p.phone || '')}" maxlength="40" inputmode="tel"></label>
-      ${o.need_org ? `<label class="sb-f"><span>소속 조직 고르기 (처음 한 번)</span><select id="sbMeO"><option value="">불러오는 중…</option></select></label>` :
-        `<div class="sb-note">${p.role === 'owner' ? '사람마다 소속 조직 · 관리범위는 「제작자 관리 콘솔 → 👥 사용자」에서 바꿉니다.' : '소속 조직 · 관리범위를 바꾸려면 소속 조직 관리자나 제작자에게 요청하세요.'}</div>`}
-      ${mine ? `<div class="sb-row"><button type="button" class="sb-btn sec" id="sbMeMine">📝 이 프로그램의 담당자 표기 (견적서 · 보고서 등)</button></div>` : ''}
-      <div class="sb-row"><button type="button" class="sb-btn sec" id="sbMeX">닫기</button><button type="button" class="sb-btn" id="sbMeS">저장</button></div>`);
+    let photo = me.photo || '';
+    pop(`<h3>${I('me', 22)} 내 정보 ${me.filled ? '' : '등록'}</h3>
+      <p>${first ? '<b>처음 오셨네요.</b> ' : ''}한 번 등록하면 <b>모든 에스텍 프로그램</b>에서 같이 쓰고, 견적서 · 보고서 · 제안서 등 만드는 자료의 담당자 칸에 들어갑니다.</p>
+      <div class="sb-ph"><span id="sbMePh">${photo ? `<img class="ph" src="${E(photo)}" alt="">` : `<span class="ph">${E((p.name || '나')[0])}</span>`}</span>
+        <div><label>📷 사진 고르기<input type="file" id="sbMeF" accept="image/*" hidden></label> <button type="button" id="sbMeNo">사진 빼기</button><div style="font-size:11.5px;color:#6b7391;margin-top:5px">얼굴이 보이는 사진 · 자동으로 작게 줄여 저장</div></div></div>
+      <div class="sb-g2"><label class="sb-f"><span>이름</span><input id="sbMeN" value="${E(p.name || '')}" maxlength="40"></label>
+        <label class="sb-f"><span>직책</span><input id="sbMeT" value="${E(me.title || '')}" maxlength="40" placeholder="예: 지사장, 과장, 소장"></label></div>
+      <label class="sb-f"><span>소속 (자료에 적히는 이름)</span><input id="sbMeG" value="${E(me.org && me.org !== me.orgPath ? me.org : (me.org || o.org_path || ''))}" maxlength="120" placeholder="예: 에스텍베스트 동부지사"></label>
+      <div class="sb-g2"><label class="sb-f"><span>휴대폰</span><input id="sbMeP" value="${E(me.mobile || p.phone || '')}" maxlength="40" inputmode="tel"></label>
+        <label class="sb-f"><span>사무실 전화</span><input id="sbMeL" value="${E(me.tel || '')}" maxlength="40" inputmode="tel"></label>
+        <label class="sb-f"><span>팩스</span><input id="sbMeX2" value="${E(me.fax || '')}" maxlength="40" inputmode="tel"></label>
+        <label class="sb-f"><span>이메일 (자료에 적힘)</span><input id="sbMeE" value="${E(me.email || p.email || '')}" maxlength="120" inputmode="email"></label></div>
+      ${o.need_org ? `<label class="sb-f"><span>소속 조직 고르기 (처음 한 번)</span><select id="sbMeO"><option value="">불러오는 중…</option></select></label>` : ''}
+      <dl class="sb-kv"><dt>로그인 아이디</dt><dd>${E(p.email || '-')}</dd><dt>역할</dt><dd>${E(ROLE[p.role] || p.role || '-')}</dd>
+        <dt>소속 조직</dt><dd>${E(o.org_path || (p.role === 'owner' ? '에스텍 그룹' : '정하지 않음'))}</dd><dt>관리범위</dt><dd>${E(scope)}</dd>
+        ${o.manager ? `<dt>조직 관리자</dt><dd>${E((o.manager.labels || []).join(', ') || '-')}</dd>` : ''}<dt>사용기한</dt><dd>${E(p.expires_at || '무기한')}</dd></dl>
+      ${o.need_org ? '' : `<div class="sb-note">${p.role === 'owner' ? '사람마다 소속 조직 · 관리범위는 「제작자 관리 콘솔 → 👥 사용자」에서 바꿉니다.' : '소속 조직 · 관리범위를 바꾸려면 소속 조직 관리자나 제작자에게 요청하세요.'}</div>`}
+      ${mine ? `<div class="sb-row"><button type="button" class="sb-btn sec" id="sbMeMine">📝 이 프로그램의 담당자 표기 열기 (내 정보로 채워짐)</button></div>` : ''}
+      <div class="sb-row"><button type="button" class="sb-btn sec" id="sbMeX">${first ? '나중에' : '닫기'}</button><button type="button" class="sb-btn" id="sbMeS">저장</button></div>`);
+    const ph = () => { document.getElementById('sbMePh').innerHTML = photo ? `<img class="ph" src="${E(photo)}" alt="">` : `<span class="ph">${E((p.name || '나')[0])}</span>`; };
+    document.getElementById('sbMeF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; try { photo = await shrinkPhoto(f); ph(); } catch (er) { tip(er.message); } };
+    document.getElementById('sbMeNo').onclick = () => { photo = ''; ph(); };
     document.getElementById('sbMeX').onclick = closePop;
     if (mine) document.getElementById('sbMeMine').onclick = () => { closePop(); mine.click(); };
     if (o.need_org) fillOrgs();
     document.getElementById('sbMeS').onclick = async () => {
       const c = cli(); if (!c) return;
-      const name = document.getElementById('sbMeN').value.trim(), phone = document.getElementById('sbMeP').value.trim();
+      const v = id => document.getElementById(id).value.trim();
+      const name = v('sbMeN'), phone = v('sbMeP');
       const og = document.getElementById('sbMeO') ? document.getElementById('sbMeO').value : '';
       if (!name) { tip('이름을 적어 주세요'); return; }
+      const meIn = { title: v('sbMeT'), org: v('sbMeG'), tel: v('sbMeL'), fax: v('sbMeX2'), email: v('sbMeE'), photo, note: me.note || '' };
       try {
-        const r = await c.rpc('update_my_profile', { p_name: name, p_phone: phone, p_dept: null }); if (r.error) throw r.error;
         if (og) { const r2 = await c.rpc('set_my_org', { p_org: og }); if (r2.error) throw r2.error; }
+        let r = await c.rpc('my_info_save', { p_name: name, p_phone: phone, p_me: meIn });
+        if (r.error && /my_info_save|function|schema cache/i.test(r.error.message || '')) {   // 서버 준비 전: 이름 · 연락처만
+          r = await c.rpc('update_my_profile', { p_name: name, p_phone: phone, p_dept: null }); if (r.error) throw r.error;
+          tip('이름 · 연락처만 저장했습니다 (사진 · 직책은 서버 준비 후)'); closePop(); return;
+        }
+        if (r.error) throw r.error;
         try { p.name = name; p.phone = phone; } catch (e) { }
-        closePop(); tip('내 정보를 저장했습니다'); S.orgAt = 0; loadOrg(true);
+        if (r.data) meSet(r.data, p.id);
+        closePop(); tip('내 정보를 저장했습니다 — 모든 프로그램에 적용됩니다'); S.orgAt = 0; loadOrg(true);
         if (H.saved) try { H.saved(); } catch (e) { }
       } catch (e) { tip('저장하지 못했습니다: ' + (e.message || e)); }
     };
@@ -6292,7 +6393,7 @@ html body :is(input,select,textarea)::placeholder{letter-spacing:0}`;
     document.head.appendChild(st);
   }
   function start() {
-    applyBase(); applyHead(); headLines(); render(); applyFoot(); loadOrg(true); setTimeout(syncIcon, 300);
+    applyBase(); applyHead(); headLines(); render(); applyFoot(); loadOrg(true); loadMe(true); setTimeout(syncIcon, 300);
     let last = '';
     setInterval(() => {
       const p = prof(), key = (p ? p.id + p.role + (p.name || '') : '') + '|' + thCur() + '|' + (S.org ? S.org.pending : '') + '|' + darkBg(bar);
@@ -6300,12 +6401,12 @@ html body :is(input,select,textarea)::placeholder{letter-spacing:0}`;
       if (HD && !document.getElementById('sbBrand')) applyHead(); else if (HD) { syncIcon(); headLines(); }
       if (!footDone) applyFoot();
       const fm = document.getElementById('sbFam'); if (fm) fm.classList.toggle('dk', pageDark());
-      loadOrg(false);
+      loadOrg(false); loadMe(false);
     }, 1200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.STEC_BAR = { ownerDocs, ownerGet, ownerJson, ownerSave, isOwner, openConsole, consoleLabel, consoleKind, openManual, closeManual, openMe, refresh: () => { S.orgAt = 0; loadOrg(true); }, render, MAIN, MAN, zSet };
+  window.STEC_BAR = { ownerDocs, ownerGet, ownerJson, ownerSave, isOwner, openConsole, consoleLabel, consoleKind, openManual, closeManual, openMe, openCard, shrinkPhoto, me: () => S.me, refreshMe: () => loadMe(true), refresh: () => { S.orgAt = 0; loadOrg(true); }, render, MAIN, MAN, zSet };
 })();
 
 </script>
