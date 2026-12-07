@@ -1,7 +1,7 @@
 {
-  "version": "2.26.3",
-  "date": "2026-12-01",
-  "note": "통합 조직 엑셀의 「사업장현황」 시트를 새 목록(한국제지 미화·보안 분리, 한중NCS 3공장 추가 · 39곳)으로 교체, 사업장 시트 번호도 새 목록에 맞춤(한국제지 33 · 한국제지 보안 34 · 한중NCS 37 · 한중NCS 3공장 38 · 한텍 39)",
-  "html": "releases/Attendance_Management_Software_v2.26.3.html",
-  "apk": "releases/Attendance_Management_Software_v2.26.3.apk"
+  "version": "2.27.0",
+  "date": "2026-12-07",
+  "note": "2026.12 조직개편 반영 · 에스텍 그룹 전체 사업장 기준정보, 모든 프로그램 상단 「내 정보 등록」(가입 때 직책·전화·사진) → 이름 칸 「내 정보 수정」으로 정리",
+  "html": "releases/Attendance_Management_Software_v2.27.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.27.0.apk"
 }
