@@ -1,7 +1,7 @@
 {
-  "version": "2.27.0",
-  "date": "2026-12-07",
-  "note": "2026.12 조직개편 반영 · 에스텍 그룹 전체 사업장 기준정보, 모든 프로그램 상단 「내 정보 등록」(가입 때 직책·전화·사진) → 이름 칸 「내 정보 수정」으로 정리",
-  "html": "releases/Attendance_Management_Software_v2.27.0.html",
-  "apk": "releases/Attendance_Management_Software_v2.27.0.apk"
+  "version": "2.27.1",
+  "date": "2026-12-11",
+  "note": "변경 근태가 지워지던 문제 수정 — 공유 근태 동기화(20초마다)가 서버와 주고받는 사이에 입력한 근태를 동기화 결과가 덮어쓰던 것을 고치고, 이 기기에서 입력·삭제한 변경 근태를 30분간 따로 기록해 되돌아가면 자동으로 다시 넣는 보호 장치 추가",
+  "html": "releases/Attendance_Management_Software_v2.27.1.html",
+  "apk": "releases/Attendance_Management_Software_v2.27.1.apk"
 }
