@@ -1,7 +1,7 @@
 {
-  "version": "2.27.1",
-  "date": "2026-12-11",
-  "note": "변경 근태가 지워지던 문제 수정 — 공유 근태 동기화(20초마다)가 서버와 주고받는 사이에 입력한 근태를 동기화 결과가 덮어쓰던 것을 고치고, 이 기기에서 입력·삭제한 변경 근태를 30분간 따로 기록해 되돌아가면 자동으로 다시 넣는 보호 장치 추가",
-  "html": "releases/Attendance_Management_Software_v2.27.1.html",
-  "apk": "releases/Attendance_Management_Software_v2.27.1.apk"
+  "version": "2.28.0",
+  "date": "2026-12-15",
+  "note": "관리 조직 단계별 선택 — 메인화면의 「관리 범위」 카드 묶음을 없애고, 상단 「관리 조직」에서 회사를 고르면 옆에 하위 조직 칸이 생기고 또 고르면 그 하위 칸이 생기는 방식으로 변경(PC·휴대폰 같은 방식)",
+  "html": "releases/Attendance_Management_Software_v2.28.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.28.0.apk"
 }
