@@ -1,7 +1,7 @@
 {
-  "version": "2.28.0",
-  "date": "2026-12-15",
-  "note": "관리 조직 단계별 선택 — 메인화면의 「관리 범위」 카드 묶음을 없애고, 상단 「관리 조직」에서 회사를 고르면 옆에 하위 조직 칸이 생기고 또 고르면 그 하위 칸이 생기는 방식으로 변경(PC·휴대폰 같은 방식)",
-  "html": "releases/Attendance_Management_Software_v2.28.0.html",
-  "apk": "releases/Attendance_Management_Software_v2.28.0.apk"
+  "version": "2.28.1",
+  "date": "2026-12-22",
+  "note": "「견적 엑셀에서 불러오기」 수정 — 파일 선택 창에 엑셀 파일이 보이지 않던 문제 해결(휴대폰·PC 모두 엑셀 형식 인식), 예전 엑셀(.xls 97-2003) 견적서도 불러오기 가능",
+  "html": "releases/Attendance_Management_Software_v2.28.1.html",
+  "apk": "releases/Attendance_Management_Software_v2.28.1.apk"
 }
