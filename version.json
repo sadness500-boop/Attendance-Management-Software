@@ -1,7 +1,7 @@
 {
-  "version": "2.29.1",
+  "version": "2.29.2",
   "date": "2026-12-24",
-  "note": "권한 제한 해제 — 관리 범위가 있는 사용자는 다른 지사 조직, 근무조 코드·공휴일 등 공통 설정, 「보기만」 권한 사업장 근태까지 모두 수정·저장 (서버 SQL v2.29 실행 필요, 되돌리려면 v2.17 SQL 재실행)",
-  "html": "releases/Attendance_Management_Software_v2.29.1.html",
-  "apk": "releases/Attendance_Management_Software_v2.29.1.apk"
+  "note": "「회사·조직」 사업장 목록의 「수정」·「해약」 버튼을 작게 정리 — PC 화면에서 버튼이 잘리던 문제 수정 · 사용자 매뉴얼·제작자 관리매뉴얼 v2.29.2",
+  "html": "releases/Attendance_Management_Software_v2.29.2.html",
+  "apk": "releases/Attendance_Management_Software_v2.29.2.apk"
 }

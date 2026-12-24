@@ -2,7 +2,7 @@
 
 <img src="icons/icon-192.png" width="96" alt="S-Tec 근태관리 시스템 아이콘">
 
-**에스텍베스트 근태관리 프로그램** · v2.29.1
+**에스텍베스트 근태관리 프로그램** · v2.29.2
 
 에스텍베스트 전 지사(동부·서부·남부·중부) 사업장의 근태를 관리합니다. 근무조 코드를 개인에게 한 번 부여하면 2026년 1월부터 매월 1일~말일 근태가 코드대로 자동 생성되는 근태관리 프로그램입니다. 웹 버전과 안드로이드 앱(APK)으로 씁니다.
 
@@ -11,13 +11,13 @@
 | 구분 | 파일 | 주소 |
 |---|---|---|
 | 웹 버전 | [index.html](index.html) | https://sadness500-boop.github.io/Attendance-Management-Software/ |
-| 웹 버전 (버전별) | [releases/Attendance_Management_Software_v2.29.1.html](releases/Attendance_Management_Software_v2.29.1.html) | |
+| 웹 버전 (버전별) | [releases/Attendance_Management_Software_v2.29.2.html](releases/Attendance_Management_Software_v2.29.2.html) | |
 | 안드로이드 앱 (최신) | `ams-latest.apk` | https://github.com/sadness500-boop/Attendance-Management-Software/releases/download/app-latest/ams-latest.apk |
-| 사용자 매뉴얼 (Word) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.1.docx](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.1.docx) | v2.29.1 |
-| 사용자 매뉴얼 (PDF) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.1.pdf](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.1.pdf) | v2.29.1 |
+| 사용자 매뉴얼 (Word) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.2.docx](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.2.docx) | v2.29.2 |
+| 사용자 매뉴얼 (PDF) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.2.pdf](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.2.pdf) | v2.29.2 |
 | 사용자 매뉴얼 (PPT) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.22.2.pptx](docs/Attendance-Management-Software_사용자매뉴얼_v2.22.2.pptx) | v2.22.2 (이전 판) |
-| 제작자 관리 매뉴얼 (Word · PDF) | 제작자만 — 비공개 저장소 Attendance-Management-Software-Private 의 docs/ 또는 서버 제작자 보관함 (공개 주소 없음) | v2.29.1 |
-| 안드로이드 앱 (버전별) | `releases/Attendance_Management_Software_v2.29.1.apk` | 릴리스 `v2.29.1` |
+| 제작자 관리 매뉴얼 (Word · PDF) | 제작자만 — 비공개 저장소 Attendance-Management-Software-Private 의 docs/ 또는 서버 제작자 보관함 (공개 주소 없음) | v2.29.2 |
+| 안드로이드 앱 (버전별) | `releases/Attendance_Management_Software_v2.29.2.apk` | 릴리스 `v2.29.2` |
 
 - **APK는 GitHub Actions가 만듭니다.** `index.html` 또는 `version.json`을 올리면 Actions 탭의 "Android APK"가 실행되어 약 5분 뒤 `releases/` 폴더와 릴리스에 버전 이름이 붙은 APK가 올라갑니다. Actions 탭 › Android APK › Run workflow 로 직접 실행할 수도 있습니다.
 - **안드로이드 설치:** APK 내려받기 → "출처를 알 수 없는 앱 설치 허용" → 설치. Play 프로텍트 경고가 뜨면 "무시하고 설치".
@@ -71,6 +71,7 @@
 
 ## 변경 이력
 
+- **v2.29.2** (2026-12-24) — 「회사·조직」 사업장 목록의 「수정」·「해약」 버튼을 작게 정리 — PC 화면에서 버튼이 잘리던 문제 수정 · 사용자 매뉴얼·제작자 관리매뉴얼 v2.29.2
 - **v2.29.1** (2026-12-24) — 권한 제한 해제 — 관리 범위가 있는 사용자는 다른 지사 조직, 근무조 코드·공휴일 등 공통 설정, 「보기만」 권한 사업장 근태까지 모두 수정·저장 (서버 SQL v2.29 실행 필요, 되돌리려면 v2.17 SQL 재실행)
 - **v2.29.0** (2026-12-24) — 엑셀 출력물 시인성 개선(글자 크게·맑은 고딕·진한 테두리·시트 탭 색) · 「회사·조직」 사업장 추가·수정·해약·삭제, 하위 조직 수정·삭제 · 지사·조직 관리자의 하위 조직 편집 허용 (서버 SQL v2.29 필요: `server/supabase_v2.29_orgedit.sql`)
 - **v2.23.0** (2026-11-23) — 「⬆ 엑셀 가져오기」 — 「엑셀로 출력」·「조직 통합 엑셀」 파일에서 고친 변경 근태(「변경」 줄)·야간h·메모·전달사항을 미리보기 후 반영, 방금 가져오기 되돌리기 / 「📝 급여·근태 전달사항」 칸 — 사업장·월별 메모를 급여 화면 맨 위에 표시하고 엑셀 「사업장명 1」 시트에 기록
