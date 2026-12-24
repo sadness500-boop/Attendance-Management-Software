@@ -1,7 +1,7 @@
 {
-  "version": "2.28.1",
-  "date": "2026-12-22",
-  "note": "「견적 엑셀에서 불러오기」 수정 — 파일 선택 창에 엑셀 파일이 보이지 않던 문제 해결(휴대폰·PC 모두 엑셀 형식 인식), 예전 엑셀(.xls 97-2003) 견적서도 불러오기 가능",
-  "html": "releases/Attendance_Management_Software_v2.28.1.html",
-  "apk": "releases/Attendance_Management_Software_v2.28.1.apk"
+  "version": "2.29.0",
+  "date": "2026-12-24",
+  "note": "엑셀 출력물 시인성 개선(글자 한 단계 크게·맑은 고딕 통일·진한 테두리·근무 기호 굵게·화면 100%·시트 종류별 탭 색) · 「회사·조직」에서 사업장 추가·수정·해약·삭제와 하위 조직 수정·삭제(사업장은 상위 조직으로 옮김), 해약 사업장은 다음 달부터 화면·엑셀에서 빠지고 지난 달 자료는 보관 · 지사·조직 관리자도 자기 조직 아래 하위 조직을 만들고 지울 수 있게(서버 SQL v2.29 필요)",
+  "html": "releases/Attendance_Management_Software_v2.29.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.29.0.apk"
 }
