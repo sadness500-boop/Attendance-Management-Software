@@ -15,8 +15,8 @@
 | 안드로이드 앱 (최신) | `ams-latest.apk` | https://github.com/sadness500-boop/Attendance-Management-Software/releases/download/app-latest/ams-latest.apk |
 | 사용자 매뉴얼 (Word) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.docx](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.docx) | v2.29.3 |
 | 사용자 매뉴얼 (PDF) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.pdf](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.pdf) | v2.29.3 |
-| 사용자 매뉴얼 (PPT) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.22.2.pptx](docs/Attendance-Management-Software_사용자매뉴얼_v2.22.2.pptx) | v2.22.2 (이전 판) |
-| 제작자 관리 매뉴얼 (Word · PDF) | 제작자만 — 비공개 저장소 Attendance-Management-Software-Private 의 docs/ 또는 서버 제작자 보관함 (공개 주소 없음) | v2.29.3 |
+| 사용자 매뉴얼 (PPT) | [docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.pptx](docs/Attendance-Management-Software_사용자매뉴얼_v2.29.3.pptx) | v2.29.3 |
+| 제작자 관리 매뉴얼 (Word · PDF · PPT) | 제작자만 — 비공개 저장소 Attendance-Management-Software-Private 의 docs/ 또는 서버 제작자 보관함 (공개 주소 없음) | v2.29.3 |
 | 안드로이드 앱 (버전별) | `releases/Attendance_Management_Software_v2.29.3.apk` | 릴리스 `v2.29.3` |
 
 - **APK는 GitHub Actions가 만듭니다.** `index.html` 또는 `version.json`을 올리면 Actions 탭의 "Android APK"가 실행되어 약 5분 뒤 `releases/` 폴더와 릴리스에 버전 이름이 붙은 APK가 올라갑니다. Actions 탭 › Android APK › Run workflow 로 직접 실행할 수도 있습니다.
