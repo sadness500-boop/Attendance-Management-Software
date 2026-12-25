@@ -1,7 +1,7 @@
 {
-  "version": "2.29.3",
-  "date": "2026-12-24",
-  "note": "엑셀 출력 서식을 v2.28.1과 같게 되돌림 — 글자 크기·글꼴(Noto·돋움 포함 원래 양식)·근무 기호 굵기·테두리 색·화면 배율(90%)·탭 색 없음 · 사용자 매뉴얼·제작자 관리매뉴얼 v2.29.3",
-  "html": "releases/Attendance_Management_Software_v2.29.3.html",
-  "apk": "releases/Attendance_Management_Software_v2.29.3.apk"
+  "version": "2.30.0",
+  "date": "2026-12-25",
+  "note": "👥 인원명부 불러오기 — 통합관리 콘솔에 올린 사원명부(관리범위 안 재직 인원)를 사업장별 인원으로 반영: 같은 사람은 POST·입사일·사번만 맞추고 새 사람은 사업장 기본 근무조로 추가, 가린 성명은 실명으로, 명부에 없는 인원은 알림(엑셀 자료 반영하기 · 인원 관리)",
+  "html": "releases/Attendance_Management_Software_v2.30.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.30.0.apk"
 }
