@@ -1,7 +1,7 @@
 {
-  "version": "2.30.0",
+  "version": "2.30.1",
   "date": "2026-12-25",
-  "note": "👥 인원명부 불러오기 — 통합관리 콘솔에 올린 사원명부(관리범위 안 재직 인원)를 사업장별 인원으로 반영: 같은 사람은 POST·입사일·사번만 맞추고 새 사람은 사업장 기본 근무조로 추가, 가린 성명은 실명으로, 명부에 없는 인원은 알림(엑셀 자료 반영하기 · 인원 관리)",
-  "html": "releases/Attendance_Management_Software_v2.30.0.html",
-  "apk": "releases/Attendance_Management_Software_v2.30.0.apk"
+  "note": "안정화 — 15개 프로그램 공통 오류 방어(예기치 않은 오류에도 화면이 멈추지 않고 기록 · 저장공간 가득 참 알림), 공통 상단 버튼 최신화, 통합 로그인 · 인원명부 · 기준정보 연결 보강 · 공유 근태 서버 응답이 비어 있을 때 멈추지 않도록 · 직전 반영 되돌리기 오류 방어",
+  "html": "releases/Attendance_Management_Software_v2.30.1.html",
+  "apk": "releases/Attendance_Management_Software_v2.30.1.apk"
 }
