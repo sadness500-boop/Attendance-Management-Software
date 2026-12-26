@@ -1,7 +1,7 @@
 {
-  "version": "2.30.1",
-  "date": "2026-12-25",
-  "note": "안정화 — 15개 프로그램 공통 오류 방어(예기치 않은 오류에도 화면이 멈추지 않고 기록 · 저장공간 가득 참 알림), 공통 상단 버튼 최신화, 통합 로그인 · 인원명부 · 기준정보 연결 보강 · 공유 근태 서버 응답이 비어 있을 때 멈추지 않도록 · 직전 반영 되돌리기 오류 방어",
-  "html": "releases/Attendance_Management_Software_v2.30.1.html",
-  "apk": "releases/Attendance_Management_Software_v2.30.1.apk"
+  "version": "2.31.0",
+  "date": "2026-12-26",
+  "note": "여러 기기(PC·휴대폰·태블릿) 실시간 연동 — 통합 로그인 공유, 화면 복귀·1분마다 다른 기기 기록 불러오기, 저장 실패 시 자동 재시도",
+  "html": "releases/Attendance_Management_Software_v2.31.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.31.0.apk"
 }
