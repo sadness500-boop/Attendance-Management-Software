@@ -1,7 +1,7 @@
 {
-  "version": "2.31.0",
-  "date": "2026-12-26",
-  "note": "여러 기기(PC·휴대폰·태블릿) 실시간 연동 — 통합 로그인 공유, 화면 복귀·1분마다 다른 기기 기록 불러오기, 저장 실패 시 자동 재시도",
-  "html": "releases/Attendance_Management_Software_v2.31.0.html",
-  "apk": "releases/Attendance_Management_Software_v2.31.0.apk"
+  "version": "2.32.0",
+  "date": "2026-12-29",
+  "note": "사원명부 원본 그대로 읽기 — 「엑셀 자료 반영하기」에서 인사 시스템 「사원명부」(50칸) 엑셀을 고르면 소속부서별로 사업장을 맞춰 인원을 반영",
+  "html": "releases/Attendance_Management_Software_v2.32.0.html",
+  "apk": "releases/Attendance_Management_Software_v2.32.0.apk"
 }
